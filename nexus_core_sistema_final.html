@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Nexus Core — Sistema Corporativo Final</title>
+
+<style>
+body{background:#070d1a;color:#00ffe1;font-family:Arial;text-align:center}
+.box{background:#111;padding:20px;margin:20px auto;width:440px;border-radius:12px;box-shadow:0 0 20px #00ffe1}
+input,button,textarea{margin:6px;padding:8px;border-radius:6px;border:none}
+button{background:#00ffe1;font-weight:bold;cursor:pointer}
+</style>
+</head>
+
+<body>
+
+<h1>🏛 NEXUS CORE — SISTEMA CORPORATIVO</h1>
+
+<div class="box">
+
+<h3>💼 Registrar Venda</h3>
+<input id="venda" placeholder="Valor da venda">
+<button onclick="addVenda()">Adicionar</button>
+
+<p>Total vendas: R$ <span id="totalVendas">0</span></p>
+<p>🏢 Taxa empresa (10%): R$ <span id="taxa">0</span></p>
+<p>💰 Lucro após taxa: R$ <span id="lucro">0</span></p>
+
+<h3>👨‍💼 Funcionários</h3>
+<input id="nomeFunc" placeholder="Nome">
+<input id="salFunc" placeholder="Salário">
+<input id="prodFunc" placeholder="Produção">
+<button onclick="addFunc()">Adicionar Funcionário</button>
+
+<p>Quantidade: <span id="qtd">0</span> funcionários</p>
+<p>Total salários: R$ <span id="totalSal">0</span></p>
+<p>🏆 Funcionário do mês: <span id="melhor">---</span></p>
+
+<ul id="lista"></ul>
+
+<h3>🏦 Banco Virtual</h3>
+<p>Saldo: R$ <span id="saldo">0</span></p>
+<input id="valorBanco" placeholder="Valor">
+<button onclick="addBanco()">Adicionar</button>
+<button onclick="retBanco()">Retirar</button>
+
+<h3>📝 Bloco de Notas</h3>
+<textarea rows="4"></textarea>
+<button onclick="alert('Nota salva')">Salvar</button>
+
+<h3>🧠 IA Corporativa</h3>
+<button onclick="calcular()">Analisar Finanças</button>
+<p id="ia"></p>
+
+</div>
+
+<script>
+
+let vendas=0;
+let saldo=0;
+let funcs=[];
+
+function addVenda(){
+
+vendas += Number(venda.value);
+
+let taxa = vendas*0.10;
+let lucro = vendas - taxa;
+
+document.getElementById("totalVendas").innerText=vendas;
+document.getElementById("taxa").innerText=taxa;
+document.getElementById("lucro").innerText=lucro;
+}
+
+function addFunc(){
+let nome=nomeFunc.value;
+let salario=Number(salFunc.value);
+let prod=Number(prodFunc.value);
+
+funcs.push({nome,salario,prod});
+
+document.getElementById("qtd").innerText=funcs.length;
+
+let totalSal = funcs.reduce((t,f)=>t+f.salario,0);
+document.getElementById("totalSal").innerText=totalSal;
+
+let melhor = funcs.reduce((a,b)=> a.prod>b.prod?a:b);
+document.getElementById("melhor").innerText=melhor.nome;
+
+lista.innerHTML="";
+funcs.forEach(f=>{
+lista.innerHTML += "<li>"+f.nome+" — R$ "+f.salario+" — Prod: "+f.prod+"</li>";
+});
+}
+
+function addBanco(){
+saldo += Number(valorBanco.value);
+document.getElementById("saldo").innerText=saldo;
+}
+
+function retBanco(){
+saldo -= Number(valorBanco.value);
+document.getElementById("saldo").innerText=saldo;
+}
+
+function calcular(){
+
+let taxa = vendas*0.10;
+let totalSal = funcs.reduce((t,f)=>t+f.salario,0);
+let lucro = vendas - totalSal - taxa;
+let guardar = lucro*0.40;
+let disponivel = lucro - guardar;
+
+ia.innerHTML =
+"🏢 Taxa empresa: R$ "+taxa+"<br>"+
+"💰 Lucro líquido: R$ "+lucro+"<br>"+
+"👨‍💼 Salários: R$ "+totalSal+"<br>"+
+"🧠 Guardar: R$ "+guardar+"<br>"+
+"🏦 Disponível: R$ "+disponivel;
+}
+
+</script>
+
+</body>
+</html>
